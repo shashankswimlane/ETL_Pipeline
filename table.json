@@ -1,0 +1,32 @@
+{
+  "Name": "top_videos",
+  "StorageDescriptor": {
+    "Columns": [
+      {"Name": "video_id", "Type": "string"},
+      {"Name": "trending_date", "Type": "string"},
+      {"Name": "title", "Type": "string"},
+      {"Name": "views", "Type": "bigint"},
+      {"Name": "likes", "Type": "bigint"},
+      {"Name": "dislikes", "Type": "bigint"},
+      {"Name": "comment_count", "Type": "bigint"},
+      {"Name": "thumbnail_link", "Type": "string"},
+      {"Name": "comments_disabled", "Type": "string"},
+      {"Name": "ratings_disabled", "Type": "string"},
+      {"Name": "video_error_or_removed", "Type": "string"},
+      {"Name": "description", "Type": "string"},
+      {"Name": "country", "Type": "string"},
+      {"Name": "processed_at", "Type": "timestamp"}
+    ],
+    "Location": "s3://my-bucket-etl/processed/youtube/",
+    "InputFormat": "org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat",
+    "OutputFormat": "org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat",
+    "SerdeInfo": {
+      "SerializationLibrary": "org.apache.hadoop.hive.serde2.OpenCSVSerde",
+      "Parameters": {
+        "separatorChar": ",",
+        "quoteChar": "\"",
+        "escapeChar": "\\"
+      }
+    }
+  }
+}
